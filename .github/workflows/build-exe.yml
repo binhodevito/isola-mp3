@@ -6,6 +6,9 @@ on:
       - "v*"
   workflow_dispatch: {}
 
+permissions:
+  contents: write  # necessário para o softprops/action-gh-release criar/atualizar a Release
+
 jobs:
   build:
     runs-on: windows-latest
