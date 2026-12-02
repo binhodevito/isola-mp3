@@ -1,0 +1,17 @@
+# PyTorch e torchaudio NÃO estão aqui porque a versão certa depende da sua
+# máquina (GPU NVIDIA ou CPU). Instale ANTES deste arquivo, conforme o README:
+#
+#   Com GPU NVIDIA (CUDA 12.4):
+#     pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+#
+#   Sem GPU (CPU apenas):
+#     pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+demucs==4.1.0
+numpy==2.5.5
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+soundfile==0.14.0
+pydub==0.25.1
+pywebview==6.2.1

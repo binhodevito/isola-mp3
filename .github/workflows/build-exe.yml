@@ -1,0 +1,83 @@
+name: Gerar executável Windows (Isola.mp3)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Criar venv de build e instalar PyTorch (CPU)
+        run: |
+          python -m venv venv_build
+          .\venv_build\Scripts\python.exe -m pip install --upgrade pip
+          .\venv_build\Scripts\python.exe -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Instalar dependências do app e PyInstaller
+        run: |
+          .\venv_build\Scripts\python.exe -m pip install -r requirements.txt pyinstaller
+
+      - name: Baixar ffmpeg (build essentials)
+        run: |
+          winget install --id Gyan.FFmpeg.Essentials -e --accept-source-agreements --accept-package-agreements
+          $bin = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter "ffmpeg.exe" -Recurse | Select-Object -First 1
+          New-Item -ItemType Directory -Force -Path "recursos\ffmpeg" | Out-Null
+          Copy-Item $bin.FullName "recursos\ffmpeg\ffmpeg.exe"
+          Copy-Item (Join-Path $bin.Directory.FullName "ffprobe.exe") "recursos\ffmpeg\ffprobe.exe"
+          Copy-Item (Join-Path $bin.Directory.Parent.FullName "LICENSE") "recursos\ffmpeg\LICENSE.txt" -ErrorAction SilentlyContinue
+
+      - name: Baixar pesos do Demucs (htdemucs_6s e htdemucs_ft)
+        run: |
+          .\venv_build\Scripts\python.exe -c "from demucs.pretrained import get_model; get_model('htdemucs_6s'); get_model('htdemucs_ft')"
+          New-Item -ItemType Directory -Force -Path "recursos\modelos\hub" | Out-Null
+          $hub = "$env:USERPROFILE\.cache\huggingface\hub"
+          Copy-Item "$hub\models--adefossez--HTDemucs-6s" "recursos\modelos\hub\" -Recurse
+          Copy-Item "$hub\models--adefossez--HTDemucs-ft" "recursos\modelos\hub\" -Recurse
+
+      - name: Gerar executável com PyInstaller
+        run: |
+          .\venv_build\Scripts\python.exe -m PyInstaller empacotar.spec --noconfirm
+
+      - name: Adicionar LEIA-ME ao pacote
+        run: |
+          Copy-Item "LEIA-ME.txt" "dist\Isola.mp3\LEIA-ME.txt"
+
+      - name: Compactar versão portátil (.zip)
+        run: |
+          Compress-Archive -Path "dist\Isola.mp3" -DestinationPath "Isola.mp3.zip" -CompressionLevel Optimal
+
+      - name: Instalar Inno Setup
+        run: |
+          winget install --id JRSoftware.InnoSetup -e --accept-source-agreements --accept-package-agreements
+
+      - name: Gerar instalador (Setup.exe)
+        run: |
+          $iscc = Get-ChildItem "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe","C:\Program Files*\Inno Setup 6\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          & $iscc.FullName instalador.iss
+
+      - name: Publicar artefatos do build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Isola.mp3-CPU
+          path: |
+            Isola.mp3.zip
+            instalador_saida\Isola.mp3-Setup.exe
+
+      - name: Publicar na Release (quando disparado por tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Isola.mp3.zip
+            instalador_saida\Isola.mp3-Setup.exe

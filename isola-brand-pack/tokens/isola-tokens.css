@@ -1,0 +1,25 @@
+:root {
+  /* Superfícies e Texto */
+  --isola-bg-primary: #121417;
+  --isola-bg-surface: #1A1E24;
+  --isola-border: #2A303A;
+  --isola-text-primary: #F3F4F6;
+  --isola-text-secondary: #9CA3AF;
+
+  /* Destaques */
+  --isola-accent-primary: #FF6B4A;
+  --isola-accent-secondary: #F59E0B;
+
+  /* Cores por Faixa (Stems) */
+  --isola-stem-guitar: #FF6B4A;
+  --isola-stem-vocals: #38BDF8;
+  --isola-stem-drums: #F97316;
+  --isola-stem-bass: #2DD4BF;
+  --isola-stem-piano: #FBBF24;
+  --isola-stem-other: #A78BFA;
+
+  /* Tipografia */
+  --isola-font-display: 'Space Grotesk', sans-serif;
+  --isola-font-ui: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --isola-font-mono: 'JetBrains Mono', monospace;
+}

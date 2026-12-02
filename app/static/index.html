@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isola.mp3</title>
+<link rel="icon" href="/static/favicon.ico">
+<link rel="stylesheet" href="/static/estilo.css">
+<script>
+  // Aplica o tema salvo antes da primeira pintura da página, para não
+  // "piscar" claro e depois escuro quando o usuário já escolheu escuro.
+  (function () {
+    try {
+      if (localStorage.getItem("isola-tema") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+  <header>
+    <button id="botao-tema" class="botao-tema" title="Alternar modo escuro">🌙</button>
+    <img id="logo-isola" src="/static/logo-claro.svg" alt="Isola.mp3" class="logo-isola">
+    <p class="subtitulo">Separe voz, bateria, baixo e mais — 100% local, sem internet depois do primeiro uso.</p>
+  </header>
+
+  <main>
+    <div id="avisos"></div>
+
+    <section id="secao-upload" class="cartao">
+      <div id="zona-drop" class="zona-drop">
+        <p>Arraste um arquivo de áudio aqui (MP3, WAV, FLAC, M4A)</p>
+        <p>ou</p>
+        <button id="botao-escolher">Escolher arquivo</button>
+        <input type="file" id="input-arquivo" accept=".mp3,.wav,.flac,.m4a" hidden>
+      </div>
+      <div id="info-arquivo" class="escondido"></div>
+    </section>
+
+    <section id="secao-modelo" class="cartao escondido">
+      <h2>1. Escolha o modelo de separação</h2>
+      <div id="opcoes-modelo" class="opcoes-modelo"></div>
+      <button id="botao-separar" class="botao-principal">Separar faixas</button>
+    </section>
+
+    <section id="secao-progresso" class="cartao escondido">
+      <h2>Processando...</h2>
+      <div class="barra-progresso-fundo">
+        <div id="barra-progresso" class="barra-progresso"></div>
+      </div>
+      <p id="texto-progresso">Iniciando...</p>
+    </section>
+
+    <section id="secao-player" class="cartao escondido">
+      <h2>2. Ouça e ajuste os stems</h2>
+      <div class="controles-player">
+        <button id="botao-tocar">▶ Tocar</button>
+        <span id="tempo-atual">0:00</span>
+        <input type="range" id="barra-tempo" min="0" max="100" value="0" step="0.1">
+        <span id="tempo-total">0:00</span>
+        <button id="botao-abrir-pasta-stems">📁 Abrir pasta</button>
+      </div>
+      <div id="lista-stems" class="lista-stems"></div>
+    </section>
+
+    <section id="secao-mix" class="cartao escondido">
+      <h2>3. Exportar mix personalizada</h2>
+      <div class="atalhos-mix">
+        <button data-atalho="instrumental">Tudo menos voz</button>
+        <button data-atalho="sem-guitarra">Tudo menos guitarra</button>
+        <button data-atalho="so-voz">Só voz</button>
+        <button data-atalho="base-ritmica">Só bateria + baixo</button>
+        <button data-atalho="marcar-todos">Marcar todos</button>
+        <button data-atalho="limpar">Limpar</button>
+      </div>
+      <div id="lista-checkboxes-mix" class="lista-checkboxes-mix"></div>
+
+      <div class="opcoes-exportacao">
+        <label>Formato:
+          <select id="select-formato">
+            <option value="mp3" selected>MP3</option>
+            <option value="wav">WAV (sem perdas)</option>
+          </select>
+        </label>
+        <label id="label-bits" class="escondido">Qualidade WAV:
+          <select id="select-bits">
+            <option value="16">16 bits</option>
+            <option value="24">24 bits</option>
+          </select>
+        </label>
+        <label id="label-mp3">Qualidade MP3:
+          <select id="select-qualidade-mp3">
+            <option value="192">192 kbps</option>
+            <option value="256">256 kbps</option>
+            <option value="320" selected>320 kbps (máxima)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="botoes-exportar">
+        <button id="botao-exportar-manual" class="botao-principal">Exportar mix selecionada</button>
+        <button id="botao-exportar-ouvindo" class="botao-secundario">Exportar o que estou ouvindo</button>
+      </div>
+
+      <div id="resultado-mix" class="escondido"></div>
+      <div id="lista-mixes-geradas"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Desenvolvido por <a href="https://fabiodevito.com.br" target="_blank" rel="noopener">Fábio Devito</a>
+      — <span id="ano-atual"></span> Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

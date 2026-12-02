@@ -1,0 +1,38 @@
+# Ambientes virtuais Python
+venv/
+venv_build/
+
+# Saída gerada pelo PyInstaller
+build/
+dist/
+*.spec.bak
+
+# Recursos pesados embutidos no .exe (ffmpeg + pesos do Demucs) — não versionar.
+# São baixados/copiados localmente antes de empacotar; veja README.md.
+recursos/
+
+# Pacotes finais de distribuição (vão como anexo de GitHub Release, não no git)
+*.zip
+
+# Saída do app (músicas separadas pelo usuário)
+saida/
+
+# Saída do instalador (Inno Setup)
+instalador_saida/
+
+# Áudios de teste pessoais
+exemplos/
+
+# Logs
+logs_stdout.txt
+logs_stderr.txt
+log.txt
+pid_servidor.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / SO
+.vscode/
+Thumbs.db

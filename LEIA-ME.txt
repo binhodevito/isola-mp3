@@ -1,0 +1,43 @@
+Isola.mp3 — separador de faixas de áudio
+==========================================
+
+Como usar
+---------
+1. Dê duplo clique em "Isola.mp3.exe" (ou no atalho criado pelo instalador).
+2. Em poucos segundos, a janela do aplicativo abre — sem navegador, sem
+   terminal.
+3. Para fechar o app, basta fechar a janela.
+
+Não precisa instalar nada: o ffmpeg e os modelos de separação já vêm
+dentro desta pasta. Funciona sem internet.
+
+Aviso do Windows ("SmartScreen")
+--------------------------------
+Como este .exe não tem assinatura digital paga, o Windows pode mostrar um
+aviso "Windows protegeu o seu PC" na primeira execução. Isso é normal para
+programas não assinados. Para continuar, clique em "Mais informações" e
+depois em "Executar assim mesmo".
+
+Onde ficam os arquivos
+-----------------------
+Uma pasta "saida" é criada ao lado do .exe, com os stems separados e as
+mixes exportadas, organizados por música.
+
+Desempenho
+----------
+Esta versão roda na CPU (não usa GPU). Separar uma música de ~3 minutos
+leva em torno de 1 a 2 minutos, dependendo do processador. É normal o
+processamento ser bem mais lento que em uma máquina com GPU NVIDIA.
+
+Problemas?
+----------
+O arquivo "log.txt", criado ao lado do .exe depois da primeira execução,
+registra tudo que aconteceu na sessão. Se algo der errado, esse arquivo
+ajuda a diagnosticar — pode anexá-lo a uma issue no GitHub do projeto.
+
+Créditos e licenças
+--------------------
+- Separação de áudio: Demucs (Meta AI Research), licença MIT.
+- Conversão de áudio: ffmpeg (build "essentials" de gyan.dev), licença GPLv3
+  — veja recursos\ffmpeg\LICENSE.txt.
+- Isola.mp3 © Fábio Devito — https://fabiodevito.com.br
